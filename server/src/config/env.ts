@@ -9,6 +9,9 @@ const envSchema = z.object({
   NODE_ENV: z.enum(["development", "production", "test"]).default("development"),
   PORT: z.coerce.number().int().min(1).max(65535).default(5000),
   CLIENT_URL: z.url().default("http://localhost:5173"),
+  DATABASE_URL: z
+    .string({ error: "DATABASE_URL is missing in .env" })
+    .startsWith("mysql://", "DATABASE_URL must start with mysql://"),
 });
 
 const result = envSchema.safeParse(process.env);

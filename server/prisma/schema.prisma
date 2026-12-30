@@ -1,0 +1,100 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  STAFF
+}
+
+enum Sex {
+  MALE
+  FEMALE
+}
+
+enum CivilStatus {
+  SINGLE
+  MARRIED
+  WIDOWED
+  SEPARATED
+}
+
+enum RequestStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  RELEASED
+}
+
+model User {
+  id           Int      @id @default(autoincrement())
+  username     String   @unique
+  passwordHash String
+  fullName     String
+  role         Role     @default(STAFF)
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@map("users")
+}
+
+model Resident {
+  id            Int               @id @default(autoincrement())
+  firstName     String
+  middleName    String?
+  lastName      String
+  suffix        String?
+  birthDate     DateTime          @db.Date
+  sex           Sex
+  civilStatus   CivilStatus
+  purok         String
+  contactNumber String?
+  createdAt     DateTime          @default(now())
+  updatedAt     DateTime          @updatedAt
+  requests      DocumentRequest[]
+
+  // Prevents registering the same person twice
+  @@unique([firstName, lastName, birthDate])
+  @@index([lastName])
+  @@map("residents")
+}
+
+model DocumentType {
+  id          Int               @id @default(autoincrement())
+  name        String            @unique
+  description String?
+  fee         Decimal           @default(0) @db.Decimal(10, 2)
+  isActive    Boolean           @default(true)
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+  requests    DocumentRequest[]
+
+  @@map("document_types")
+}
+
+model DocumentRequest {
+  id              Int           @id @default(autoincrement())
+  residentId      Int
+  documentTypeId  Int
+  purpose         String
+  status          RequestStatus @default(PENDING)
+  rejectionReason String?
+  requestedAt     DateTime      @default(now())
+  approvedAt      DateTime?
+  releasedAt      DateTime?
+  updatedAt       DateTime      @updatedAt
+
+  // Restrict: a resident or document type with requests cannot be deleted
+  resident     Resident     @relation(fields: [residentId], references: [id], onDelete: Restrict)
+  documentType DocumentType @relation(fields: [documentTypeId], references: [id], onDelete: Restrict)
+
+  @@index([status])
+  @@index([requestedAt])
+  @@map("document_requests")
+}

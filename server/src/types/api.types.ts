@@ -17,6 +17,7 @@ export interface ErrorResponse {
 
 export interface HealthData {
   status: "ok";
+  database: "connected";
   uptimeSeconds: number;
   timestamp: string;
 }
