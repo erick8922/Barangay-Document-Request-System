@@ -1,0 +1,178 @@
+:root {
+  --forest: #0b4d1e;
+  --emerald: #148a2e;
+  --gold: #d4a017;
+  --cream: #faf9f0;
+  --white: #ffffff;
+  --text: #14301c;
+  --muted: #5d6b61;
+  --danger: #b42318;
+
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: var(--text);
+  background: var(--cream);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 10px;
+  background: var(--forest);
+  color: var(--white);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: var(--emerald);
+}
+
+.button:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.button-full {
+  width: 100%;
+  margin-top: 24px;
+}
+
+.status-screen {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 0;
+  padding: 24px;
+  text-align: center;
+}
+
+/* Login page */
+.login-page {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  overflow: hidden;
+}
+
+/* Blurred barangay hall with a white see-through layer */
+.login-background {
+  position: fixed;
+  inset: -10px;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.55), rgba(250, 249, 240, 0.7)),
+    url("/images/barangay-hall.jpg") center / cover no-repeat;
+  filter: blur(3px);
+}
+
+.login-card {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  padding: 32px 28px;
+  background: rgba(255, 255, 255, 0.96);
+  border-top: 6px solid var(--gold);
+  border-radius: 16px;
+  box-shadow: 0 20px 50px rgba(11, 77, 30, 0.25);
+}
+
+.login-seals {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+
+.login-seals img {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  object-fit: contain;
+}
+
+.login-card h1 {
+  margin: 16px 0 4px;
+  color: var(--forest);
+  font-size: 1.35rem;
+  text-align: center;
+}
+
+.login-subtitle {
+  margin: 0 0 16px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.login-card label {
+  display: block;
+  margin: 14px 0 6px;
+  font-weight: 600;
+}
+
+.input-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  border: 1px solid #c9d5cc;
+  border-radius: 10px;
+  background: var(--white);
+}
+
+.input-group:focus-within {
+  border-color: var(--emerald);
+  outline: 3px solid rgba(20, 138, 46, 0.2);
+}
+
+.input-group input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 0;
+  border: none;
+  outline: none;
+  font: inherit;
+  color: var(--text);
+}
+
+.icon-button {
+  display: flex;
+  padding: 4px;
+  border: none;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.field-error {
+  margin: 4px 0 0;
+  color: var(--danger);
+  font-size: 0.85rem;
+}
+
+.alert {
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid #f3b8b3;
+  border-radius: 8px;
+  background: #fef3f2;
+  color: var(--danger);
+  font-size: 0.9rem;
+}
