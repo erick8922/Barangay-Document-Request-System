@@ -1,3 +1,4 @@
+import { Prisma } from "@prisma/client";
 import { NextFunction, Request, Response } from "express";
 import { ErrorResponse } from "../types/api.types.js";
 import { AppError } from "../utils/AppError.js";
@@ -7,6 +8,24 @@ function isBodyParserError(
   error: unknown
 ): error is Error & { status: number; type: string } {
   return error instanceof Error && "status" in error && "type" in error;
+}
+
+// Turns known database errors into clear messages
+function fromPrismaError(error: unknown): AppError | null {
+  if (!(error instanceof Prisma.PrismaClientKnownRequestError)) {
+    return null;
+  }
+
+  switch (error.code) {
+    case "P2002": // a unique value already exists
+      return new AppError(400, "This record already exists");
+    case "P2003": // other records still point to this one
+      return new AppError(400, "Cannot delete: this record has document requests");
+    case "P2025": // the record to update or delete was not found
+      return new AppError(404, "Record not found");
+    default:
+      return null;
+  }
 }
 
 // Central place where every error becomes a JSON response.
@@ -22,11 +41,13 @@ export function errorHandler(
     return;
   }
 
-  if (error instanceof AppError) {
-    res.status(error.statusCode).json({
+  const knownError = error instanceof AppError ? error : fromPrismaError(error);
+
+  if (knownError) {
+    res.status(knownError.statusCode).json({
       success: false,
-      message: error.message,
-      errors: error.errors,
+      message: knownError.message,
+      errors: knownError.errors,
     });
     return;
   }
