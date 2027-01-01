@@ -1,3 +1,5 @@
+import type { Pagination } from "./resident";
+
 export type RequestStatus = "PENDING" | "APPROVED" | "REJECTED" | "RELEASED";
 
 export interface DocumentRequest {
@@ -24,3 +26,25 @@ export interface DashboardData {
   };
   recentRequests: DocumentRequest[];
 }
+
+export interface DocumentTypeOption {
+  id: number;
+  name: string;
+  fee: number;
+}
+
+export interface RequestFormValues {
+  residentId: string;
+  documentTypeId: string;
+  purpose: string;
+}
+
+export interface RequestList {
+  items: DocumentRequest[];
+  pagination: Pagination;
+}
+
+export type StatusChange =
+  | { status: "APPROVED" }
+  | { status: "RELEASED" }
+  | { status: "REJECTED"; rejectionReason: string };

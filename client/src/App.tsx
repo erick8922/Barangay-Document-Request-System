@@ -6,12 +6,14 @@ import { ComingSoonPage } from "./pages/ComingSoonPage";
 import { DashboardPage } from "./pages/DashboardPage";
 import { LoginPage } from "./pages/LoginPage";
 import { NotFoundPage } from "./pages/NotFoundPage";
+import { RequestDetailsPage } from "./pages/RequestDetailsPage";
+import { RequestFormPage } from "./pages/RequestFormPage";
+import { RequestsPage } from "./pages/RequestsPage";
 import { ResidentDetailsPage } from "./pages/ResidentDetailsPage";
 import { ResidentFormPage } from "./pages/ResidentFormPage";
 import { ResidentsPage } from "./pages/ResidentsPage";
 
 const upcomingPages = [
-  { path: "requests/*", title: "Document Requests" },
   { path: "document-types", title: "Document Types" },
   { path: "reports", title: "Reports" },
   { path: "users", title: "User Management" },
@@ -31,6 +33,10 @@ export default function App() {
               <Route path="residents/new" element={<ResidentFormPage />} />
               <Route path="residents/:id" element={<ResidentDetailsPage />} />
               <Route path="residents/:id/edit" element={<ResidentFormPage key="edit" />} />
+              <Route path="requests" element={<RequestsPage />} />
+              <Route path="requests/new" element={<RequestFormPage />} />
+              <Route path="requests/:id" element={<RequestDetailsPage />} />
+              <Route path="requests/:id/edit" element={<RequestFormPage key="edit" />} />
               {upcomingPages.map((page) => (
                 <Route
                   key={page.path}

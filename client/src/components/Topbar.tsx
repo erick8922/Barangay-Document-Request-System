@@ -1,20 +1,28 @@
 import { Bell, LogOut, Menu, UserRound } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Link, useLocation } from "react-router";
 import { useAuth } from "../context/AuthContext";
 import { fetchDashboard } from "../services/dashboard.service";
+import { REQUESTS_CHANGED_EVENT } from "../services/request.service";
 
 export function Topbar({ onMenuClick }: { onMenuClick: () => void }) {
   const { user, logout } = useAuth();
   const { pathname } = useLocation();
   const [pending, setPending] = useState(0);
 
-  // The bell shows how many requests are waiting. Refreshed on every page change.
-  useEffect(() => {
+  // The bell shows how many requests are waiting
+  const countPending = useCallback(() => {
     fetchDashboard()
       .then((data) => setPending(data.counts.pending))
       .catch(() => setPending(0));
-  }, [pathname]);
+  }, []);
+
+  // Count again on every page change, and after a request is changed
+  useEffect(() => {
+    countPending();
+    window.addEventListener(REQUESTS_CHANGED_EVENT, countPending);
+    return () => window.removeEventListener(REQUESTS_CHANGED_EVENT, countPending);
+  }, [pathname, countPending]);
 
   return (
     <header className="topbar">
