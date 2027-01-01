@@ -6,9 +6,11 @@ import { ComingSoonPage } from "./pages/ComingSoonPage";
 import { DashboardPage } from "./pages/DashboardPage";
 import { LoginPage } from "./pages/LoginPage";
 import { NotFoundPage } from "./pages/NotFoundPage";
+import { ResidentDetailsPage } from "./pages/ResidentDetailsPage";
+import { ResidentFormPage } from "./pages/ResidentFormPage";
+import { ResidentsPage } from "./pages/ResidentsPage";
 
 const upcomingPages = [
-  { path: "residents/*", title: "Residents" },
   { path: "requests/*", title: "Document Requests" },
   { path: "document-types", title: "Document Types" },
   { path: "reports", title: "Reports" },
@@ -25,6 +27,10 @@ export default function App() {
           <Route element={<ProtectedRoute />}>
             <Route element={<Layout />}>
               <Route index element={<DashboardPage />} />
+              <Route path="residents" element={<ResidentsPage />} />
+              <Route path="residents/new" element={<ResidentFormPage />} />
+              <Route path="residents/:id" element={<ResidentDetailsPage />} />
+              <Route path="residents/:id/edit" element={<ResidentFormPage key="edit" />} />
               {upcomingPages.map((page) => (
                 <Route
                   key={page.path}

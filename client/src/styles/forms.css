@@ -1,0 +1,161 @@
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+a.button {
+  text-decoration: none;
+}
+
+.button-light,
+.button-light:hover {
+  border: 1px solid #c9d5cc;
+  background: var(--white);
+  color: var(--forest);
+}
+
+.button-light:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.button-danger,
+.button-danger:hover {
+  background: var(--danger);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.toolbar input {
+  flex: 1;
+  min-width: 180px;
+}
+
+.toolbar input,
+.toolbar select,
+.field input,
+.field select,
+.field textarea {
+  padding: 10px 12px;
+  border: 1px solid #c9d5cc;
+  border-radius: 8px;
+  background: var(--white);
+  color: var(--text);
+  font: inherit;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.field label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.field [aria-invalid="true"] {
+  border-color: var(--danger);
+}
+
+.form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 16px;
+  max-width: 900px;
+  padding: 20px;
+}
+
+.form-wide {
+  grid-column: 1 / -1;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.row-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.row-actions a,
+.row-actions button {
+  display: flex;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--forest);
+  cursor: pointer;
+}
+
+.row-actions button {
+  color: var(--danger);
+}
+
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+}
+
+.pagination div {
+  display: flex;
+  gap: 8px;
+}
+
+.details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  max-width: 900px;
+  padding: 20px;
+}
+
+.details dt {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.details dd {
+  margin: 2px 0 0;
+  font-weight: 600;
+}
+
+.dialog-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.dialog {
+  width: 100%;
+  max-width: 400px;
+  padding: 20px;
+  border-radius: 14px;
+  background: var(--white);
+}
+
+.dialog h2 {
+  margin: 0;
+  color: var(--forest);
+}
